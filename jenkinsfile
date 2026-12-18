@@ -1,0 +1,34 @@
+pipeline{
+
+  agent any
+
+  stages {
+    stage('paso1'){
+      steps{
+        script{
+          sh 'echo "PRIMER PASO"'
+        }}}
+    stage('paso2'){
+      steps{
+        script{
+	    sh "echo 'SEGUNDO PASO'"
+	}}}
+    stage('paso3'){
+      steps{
+	script{
+	  sh 'echo "TERCER PASO"'
+	}}}
+  }	
+
+  post{
+    success{
+	sh 'echo "El job termino exitosamente"'
+	}
+    failure{
+	sh 'echo "El job termino con errores"'
+	}
+    always{
+	sh 'echo "Esto se ejecuta siempre"'
+	}
+ }
+}
