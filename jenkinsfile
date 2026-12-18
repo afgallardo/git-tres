@@ -1,34 +1,34 @@
 pipeline{
-
   agent any
 
-  stages {
-    stage('paso1'){
+  stages{
+    stage('Primera Fase'){
       steps{
         script{
-          sh 'echo "PRIMER PASO"'
-        }}}
-    stage('paso2'){
-      steps{
-        script{
-	    sh "echo 'SEGUNDO PASO'"
+	  sh 'echo "PRIMER FASE DEL CICLO DE VIDA DEL DESARROLLO DEL SOFTWARE"'
 	}}}
-    stage('paso3'){
+    stage('Segunda Fase'){
       steps{
 	script{
-	  sh 'echo "TERCER PASO"'
+	  sh 'echo "SEGUNDA FASE DEL CICLO DE VIDA DEL DESARROLLO DEL SOFTWARE"'
 	}}}
-  }	
+    stage('Tercera Fase'){
+      steps{
+	script{
+	  sh 'echo "TERCERA FASE DEL CICLO DE VIDA DEL DESARROLLO DEL SOFTWARE"'
+	}}}
+ }
 
   post{
+    always{
+	sh 'echo "Esto se ejecuta SIEMPRE"'
+	}
     success{
-	sh 'echo "El job termino exitosamente"'
+	sh 'echo "Esto se ejeucta ante un EXITO"'
 	}
     failure{
-	sh 'echo "El job termino con errores"'
-	}
-    always{
-	sh 'echo "Esto se ejecuta siempre"'
+	sh 'echo "Esto se ejecuta ante un FALLO"'
 	}
  }
+
 }
